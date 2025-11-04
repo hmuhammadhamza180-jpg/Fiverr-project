@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding</title>
+    <!-- css links   -->
+    <link rel="stylesheet" href="src/output.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- icons link  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: Macan, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        body {
+
+
+            padding: 10px;
+        }
+
+        /* Masonry container */
+        .masonry {
+            column-count: 4;
+            /* Number of columns */
+            column-gap: 15px;
+            /* Space between columns */
+        }
+
+        /* Masonry images */
+        .masonry img {
+            width: 100%;
+            /* Image fits column width */
+            display: block;
+            margin-bottom: 15px;
+            /* Gap below each image */
+            border-radius: 12px;
+            object-fit: cover;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Responsive behavior */
+        @media (max-width: 1024px) {
+            .masonry {
+                column-count: 3;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .masonry {
+                column-count: 2;
+            }
+        }
+
+        .scroll-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .searchbar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .mobilenavbar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <--------------------------------------***********Mobile navbar design *********-------------->
+    <nav class="flex items-center justify-between px-5 py-3 border-b bg-white md:hidden">
+        <!-- Left: Hamburger + Logo -->
+        <div class="flex items-center space-x-4">
+            <!-- Hamburger -->
+            <div class="flex cursor-pointer">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <!-- Logo -->
+            <div class="flex items-center text-2xl font-bold text-gray-800">
+                <a href="index.html">
+                    <svg width="89" height="27" viewBox="0 0 89 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g fill="#404145">
+                            <path
+                                d="m81.6 13.1h-3.1c-2 0-3.1 1.5-3.1 4.1v9.3h-6v-13.4h-2.5c-2 0-3.1 1.5-3.1 4.1v9.3h-6v-18.4h6v2.8c1-2.2 2.3-2.8 4.3-2.8h7.3v2.8c1-2.2 2.3-2.8 4.3-2.8h2zm-25.2 5.6h-12.4c.3 2.1 1.6 3.2 3.7 3.2 1.6 0 2.7-.7 3.1-1.8l5.3 1.5c-1.3 3.2-4.5 5.1-8.4 5.1-6.5 0-9.5-5.1-9.5-9.5 0-4.3 2.6-9.4 9.1-9.4 6.9 0 9.2 5.2 9.2 9.1 0 .9 0 1.4-.1 1.8zm-5.7-3.5c-.1-1.6-1.3-3-3.3-3-1.9 0-3 .8-3.4 3zm-22.9 11.3h5.2l6.6-18.3h-6l-3.2 10.7-3.2-10.8h-6zm-24.4 0h5.9v-13.4h5.7v13.4h5.9v-18.4h-11.6v-1.1c0-1.2.9-2 2.2-2h3.5v-5h-4.4c-4.3 0-7.2 2.7-7.2 6.6v1.5h-3.4v5h3.4z">
+                            </path>
+                        </g>
+                        <g fill="#1dbf73">
+                            <path d="m85.3 27c2 0 3.7-1.7 3.7-3.7s-1.7-3.7-3.7-3.7-3.7 1.7-3.7 3.7 1.7 3.7 3.7 3.7z">
+                            </path>
+                        </g>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Center: Search -->
+        <div class="flex-1 mx-5 searchbar">
+            <input type="text" placeholder="Find services"
+                class="w-full border border-gray-300 rounded px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400" />
+        </div>
+
+        <!-- Right: Sign in + Join -->
+        <div class="flex items-center space-x-4">
+            <a href="#" class="text-sm text-gray-600 hover:underline">Sign in</a>
+            <button class="text-sm px-4 py-1.5 border border-black rounded hover:bg-gray-100">
+                Join
+            </button>
+        </div>
+
+    </nav>
+
+    <!-- <--------------------------------------***********Desktop navbar design *********-------------->
+    <nav
+        class="md:flex items-center py-4 text-md text-gray-700 sticky top-0 bg-white z-10 hidden gap-x-5  border-gray-200">
+        <!-- logo  -->
+        <div class="border-amber-700 cursor-pointer flex gap-4">
+            <a href="index.html">
+                <svg width="89" height="27" viewBox="0 0 89 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="#404145">
+                        <path
+                            d="m81.6 13.1h-3.1c-2 0-3.1 1.5-3.1 4.1v9.3h-6v-13.4h-2.5c-2 0-3.1 1.5-3.1 4.1v9.3h-6v-18.4h6v2.8c1-2.2 2.3-2.8 4.3-2.8h7.3v2.8c1-2.2 2.3-2.8 4.3-2.8h2zm-25.2 5.6h-12.4c.3 2.1 1.6 3.2 3.7 3.2 1.6 0 2.7-.7 3.1-1.8l5.3 1.5c-1.3 3.2-4.5 5.1-8.4 5.1-6.5 0-9.5-5.1-9.5-9.5 0-4.3 2.6-9.4 9.1-9.4 6.9 0 9.2 5.2 9.2 9.1 0 .9 0 1.4-.1 1.8zm-5.7-3.5c-.1-1.6-1.3-3-3.3-3-1.9 0-3 .8-3.4 3zm-22.9 11.3h5.2l6.6-18.3h-6l-3.2 10.7-3.2-10.8h-6zm-24.4 0h5.9v-13.4h5.7v13.4h5.9v-18.4h-11.6v-1.1c0-1.2.9-2 2.2-2h3.5v-5h-4.4c-4.3 0-7.2 2.7-7.2 6.6v1.5h-3.4v5h3.4z">
+                        </path>
+                    </g>
+                    <g fill="#1dbf73">
+                        <path d="m85.3 27c2 0 3.7-1.7 3.7-3.7s-1.7-3.7-3.7-3.7-3.7 1.7-3.7 3.7 1.7 3.7 3.7 3.7z">
+                        </path>
+                    </g>
+                </svg>
+            </a>
+        </div>
+        <!-- search bar  -->
+        <div class="flex items-center bg-white overflow-hidden border-[.5px] border-gray-300 flex-1 rounded-[5px]">
+            <input type="text" placeholder="search any service you want"
+                class="flex-1 px-4 py-2 text-gray-700 focus:outline-none text-md" />
+            <button class="bg-black text-white p-2.5 flex items-center justify-center cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                    stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" />
+                </svg>
+            </button>
+        </div>
+        <!-- links section  -->
+        <div class="flex gap-4 items-center justify-end flex-1">
+            <!-- Fiverr Pro dropdown -->
+            <div class="flex items-center gap-2 cursor-pointer hover:text-green-400 mr-4 mobilenavbar">
+                <span class="font-semibold">Fiverr Pro</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </div>
+
+            <!-- Explore dropdown -->
+            <div class="flex items-center space-x-1 cursor-pointer hover:text-green-400 mr-4 mobilenavbar">
+                <span>Explore</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </div>
+
+            <!-- Language selector -->
+            <div class="flex items-center space-x-2 cursor-pointer hover:text-green-400 mobilenavbar">
+                <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M9 1C4.58875 1 1 4.58875 1 9C1 13.4113 4.58875 17 9 17C13.4113 17 17 13.4113 17 9C17 4.58875 13.4113 1 9 1ZM8.53125 4.92676C7.81812 4.89612 7.11218 4.7959 6.43811 4.63293C6.54578 4.37781 6.6626 4.13281 6.78857 3.90063C7.30542 2.94824 7.93994 2.27991 8.53125 2.03784V4.92676ZM8.53125 5.86499V8.53125H5.60339C5.64465 7.4906 5.82202 6.45752 6.11536 5.51782C6.8927 5.71362 7.70874 5.83215 8.53125 5.86499ZM8.53125 9.46875V12.135C7.70874 12.1678 6.8927 12.2864 6.11536 12.4822C5.82202 11.5425 5.64465 10.5094 5.60339 9.46875H8.53125ZM8.53125 13.0732V15.9622C7.93994 15.7201 7.30542 15.0518 6.78857 14.0994C6.6626 13.8672 6.54578 13.6222 6.43811 13.3671C7.11218 13.2041 7.81799 13.1039 8.53125 13.0732ZM9.46875 13.0732C10.1819 13.1039 10.8878 13.2041 11.5619 13.3671C11.4542 13.6222 11.3374 13.8672 11.2114 14.0994C10.6946 15.0518 10.0601 15.7201 9.46875 15.9622V13.0732ZM9.46875 12.135V9.46875H12.3966C12.3553 10.5094 12.178 11.5425 11.8846 12.4822C11.1073 12.2864 10.2913 12.1678 9.46875 12.135ZM9.46875 8.53125V5.86499C10.2913 5.83215 11.1073 5.71362 11.8846 5.51782C12.178 6.45752 12.3553 7.4906 12.3966 8.53125H9.46875ZM9.46875 4.92676V2.03784C10.0601 2.27991 10.6946 2.94824 11.2114 3.90063C11.3374 4.13281 11.4542 4.37781 11.5619 4.63293C10.8878 4.7959 10.1819 4.89612 9.46875 4.92676ZM12.0354 3.45349C11.8007 3.02087 11.5457 2.63953 11.2769 2.31421C12.2141 2.63428 13.0631 3.14636 13.7771 3.8031C13.3699 4.02124 12.931 4.21069 12.4694 4.36902C12.3384 4.0509 12.1936 3.74487 12.0354 3.45349ZM5.9646 3.45349C5.8064 3.74487 5.66162 4.0509 5.53064 4.36902C5.06897 4.21069 4.63013 4.02112 4.2229 3.8031C4.93689 3.14636 5.78589 2.63428 6.72314 2.31421C6.45435 2.63953 6.19946 3.02075 5.9646 3.45349ZM5.2135 5.25012C4.89355 6.27368 4.70544 7.38953 4.66492 8.53125H1.95349C2.05383 7.00769 2.63892 5.61438 3.5564 4.50525C4.06555 4.79724 4.62317 5.047 5.2135 5.25012ZM4.66492 9.46875C4.70544 10.6106 4.89355 11.7263 5.2135 12.7499C4.62317 12.953 4.06555 13.2028 3.5564 13.4948C2.63892 12.3856 2.05383 10.9923 1.95349 9.46875H4.66492ZM5.53064 13.631C5.66162 13.9491 5.8064 14.2551 5.9646 14.5465C6.19946 14.9791 6.45435 15.3605 6.72314 15.6858C5.78589 15.3657 4.93689 14.8536 4.22302 14.1969C4.63 13.9789 5.06897 13.7893 5.53064 13.631ZM12.0354 14.5465C12.1936 14.2551 12.3384 13.9491 12.4694 13.631C12.931 13.7893 13.3699 13.9789 13.7771 14.1969C13.0631 14.8536 12.2141 15.3657 11.2769 15.6858C11.5457 15.3605 11.8005 14.9792 12.0354 14.5465ZM12.7865 12.7499C13.1064 11.7263 13.2946 10.6105 13.3351 9.46875H16.0465C15.9462 10.9923 15.3611 12.3856 14.4436 13.4948C13.9344 13.2028 13.3768 12.953 12.7865 12.7499ZM13.3351 8.53125C13.2946 7.3894 13.1064 6.27368 12.7865 5.25012C13.3768 5.047 13.9344 4.79724 14.4436 4.50525C15.3611 5.61438 15.9462 7.00769 16.0465 8.53125H13.3351Z"
+                        stroke-width="0.2"></path>
+                </svg>
+                <span>EN</span>
+            </div>
+
+            <!-- Become a Seller -->
+            <a href="#" class="hover:text-green-400 mobilenavbar">Become a Seller</a>
+
+            <!-- Sign in -->
+            <a href="#" class="hover:text-green-400">Sign in</a>
+
+            <!-- Join button -->
+            <button class="border border-gray-400 rounded px-4 py-1 font-medium hover:border-gray-800">
+                Join
+            </button>
+        </div>
+    </nav>
+   
+        <!-- <--------------------------------------***********Vibe coding search wrapper start*********-------------->
+        <div class=" py-10">
+            <div class="flex flex-col items-center justify-center w-[50%] mx-auto">
+                <h1 class="text-5xl text-center leading-tight mb-3">Take your AI project further with Fiverr
+                    freelancers.
+                </h1>
+                <p class="text-center text-xl ">From building to launch, get the best results for your project with
+                    Fiverr
+                    experts by your side.</p>
+                <div class="relative w-full">
+                    <input type="text" placeholder="i need a no expert to help with..."
+                        class="px-6 w-full rounded-full py-4 shadow-[1px_1px_5px_5px_rgba(0,0,0,0.1)] my-15">
+                    <div class="absolute bottom-[10%] right-0 text-sm italic text-gray-500">
+                        How it works
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <--------------------------------------*********** Main cards section start*********-------------->
+        <div class="px-5 my-8">
+            <p class="mb-5 text-center">Our freelancers offer expertise in</p>
+            <div class="flex justify-center gap-3">
+                <!-- card no 1  -->
+                <div
+                    class="border-[.5px] border-gray-400 flex items-center gap-2 justify-center rounded-full py-1 px-2 hover:bg-gray-100 cursor-pointer">
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16">
+                            <mask id="lovable_svg__b" width="12" height="13" x="2" y="2" maskUnits="userSpaceOnUse"
+                                style="mask-type:alpha">
+                                <path fill="url(#lovable_svg__a)" fill-rule="evenodd"
+                                    d="M5.6 2c1.99 0 3.601 1.616 3.601 3.61v1.372H10.4c1.989 0 3.601 1.616 3.601 3.61a3.605 3.605 0 0 1-3.6 3.61H2V5.61A3.605 3.605 0 0 1 5.6 2"
+                                    clip-rule="evenodd"></path>
+                            </mask>
+                            <g mask="url(#lovable_svg__b)">
+                                <g filter="url(#lovable_svg__c)">
+                                    <path fill="#4B73FF"
+                                        d="M7.264 17.147c4.486 0 8.123-4.37 8.123-9.763S11.75-2.38 7.264-2.38C2.777-2.38-.86 1.991-.86 7.384s3.636 9.763 8.123 9.763">
+                                    </path>
+                                </g>
+                                <g filter="url(#lovable_svg__d)">
+                                    <path fill="#FF66F4"
+                                        d="M8.156 11.79c5.746 0 10.404-4.37 10.404-9.763S13.902-7.737 8.156-7.737-2.247-3.365-2.247 2.027 2.41 11.79 8.156 11.79">
+                                    </path>
+                                </g>
+                                <g filter="url(#lovable_svg__e)">
+                                    <path fill="#FF0105"
+                                        d="M9.854 8.765c4.486 0 8.123-3.839 8.123-8.575S14.34-8.384 9.854-8.384C5.367-8.384 1.73-4.545 1.73.19c0 4.736 3.637 8.575 8.124 8.575">
+                                    </path>
+                                </g>
+                                <g filter="url(#lovable_svg__f)">
+                                    <path fill="#FE7B02"
+                                        d="M8.302 7.896c2.698 0 4.885-2.629 4.885-5.872S11-3.848 8.302-3.848s-4.885 2.63-4.885 5.872 2.187 5.872 4.885 5.872">
+                                    </path>
+                                </g>
+                            </g>
+                            <defs>
+                                <filter id="lovable_svg__c" width="23.527" height="26.808" x="-4.5" y="-6.02"
+                                    color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+                                    <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+                                    <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+                                    <feGaussianBlur result="effect1_foregroundBlur_1396_1200" stdDeviation="1.82">
+                                    </feGaussianBlur>
+                                </filter>
+                                <filter id="lovable_svg__d" width="28.088" height="26.808" x="-5.888" y="-11.377"
+                                    color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+                                    <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+                                    <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+                                    <feGaussianBlur result="effect1_foregroundBlur_1396_1200" stdDeviation="1.82">
+                                    </feGaussianBlur>
+                                </filter>
+                                <filter id="lovable_svg__e" width="23.527" height="24.43" x="-1.91" y="-12.025"
+                                    color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+                                    <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+                                    <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+                                    <feGaussianBlur result="effect1_foregroundBlur_1396_1200" stdDeviation="1.82">
+                                    </feGaussianBlur>
+                                </filter>
+                                <filter id="lovable_svg__f" width="17.051" height="19.024" x="-0.223" y="-7.488"
+                                    color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+                                    <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+                                    <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+                                    <feGaussianBlur result="effect1_foregroundBlur_1396_1200" stdDeviation="1.82">
+                                    </feGaussianBlur>
+                                </filter>
+                                <linearGradient id="lovable_svg__a" x1="6.038" x2="9.694" y1="4.144" y2="14.198"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0.025" stop-color="#FF8E63"></stop>
+                                    <stop offset="0.56" stop-color="#FF7EB0"></stop>
+                                    <stop offset="0.95" stop-color="#4B73FF"></stop>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </span>
+                    <p class="font-bold text-lg">lovable</p>
+                </div>
+                <!-- card no 2  -->
+                <div
+                    class="border-[.5px] border-gray-400 flex items-center gap-2 justify-center rounded-full py-1 px-2 hover:bg-gray-100 cursor-pointer">
+                    <img class="_11w7nzo1j _11w7nzo1e _11w7nzoz _11w7nzo14 vkoito3e vkoito1c"
+                        style="--_11w7nzo0:24px;--_11w7nzo5:16px;--_11w7nzok:16px;--_11w7nzof:24px" alt="Base44 logo"
+                        src="https://fiverr-res.cloudinary.com/npm-assets/@fiverr/vibe_coding_perseus/base44.ae796c4.svg">
+                    <p class="font-bold text-lg">Base 44</p>
+                </div>
+                <!-- card no 3  -->
+                <div
+                    class="border-[.5px] border-gray-400 flex items-center gap-2 justify-center rounded-full py-1 px-2 hover:bg-gray-100 cursor-pointer">
+                    <img class="_11w7nzo1j _11w7nzo1e _11w7nzoz _11w7nzo14 vkoito3e vkoito1c"
+                        style="--_11w7nzo0:24px;--_11w7nzo5:16px;--_11w7nzok:16px;--_11w7nzof:24px" alt="Replit logo"
+                        src="https://fiverr-res.cloudinary.com/npm-assets/@fiverr/vibe_coding_perseus/replit.29cfd1c.svg">
+                    <p class="font-bold text-lg">Replit</p>
+                </div>
+                <!-- card no 4  -->
+                <div
+                    class="border-[.5px] border-gray-400 flex items-center gap-2 justify-center rounded-full py-1 px-2 hover:bg-gray-100 cursor-pointer">
+                    <img class="_11w7nzo1j _11w7nzo1e _11w7nzoz _11w7nzo14 vkoito3e vkoito1c"
+                        style="--_11w7nzo0:24px;--_11w7nzo5:16px;--_11w7nzok:16px;--_11w7nzof:24px" alt="Bolt logo"
+                        src="https://fiverr-res.cloudinary.com/npm-assets/@fiverr/vibe_coding_perseus/bold.feb8dcb.svg">
+                    <p class="font-bold text-lg">Bolt</p>
+                </div>
+            </div>
+            <!-- column no 1 -->
+            <div class="max-w-7xl mx-auto px-4 py-14">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Card 1 -->
+                    <div class="bg-white border-[1px] border-gray-200 rounded-lg p-6 flex flex-col">
+                        <div class="flex mb-5 gap-3 items-center">
+                            <img src="https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_profile_original/v1/attachments/profile/photo/59890c264304e4e009359144f69a36bb-1610453369930/1b6d0e1f-dcf5-425e-b2c0-de13c9cf50f9.jpg"
+                                alt="Ivan" class="w-16 h-16 rounded-full">
+                            <div class="ml-4">
+                                <h2 class="text-xl font-semibold mb-2">Ivan Vega</h2>
+                                <p class="text-gray-500 mb-2">Level 2 ◆◆</p>
+                                <p class="text-gray-500">Gujrat, Hindi, English </p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-center mb-3">
+                            Hello, I'm a Full Stack Designer & Developer with 14+ years of experience. I specialize in
+                            building...
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-2 mb-4">
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">HTML</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">React</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Node.js</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Web hosting</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">CRM</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Web development</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">PHP</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">+22</span>
+                        </div>
+                        <div class="flex items-center gap ">
+                            <div class="flex-1 border-r-1">
+                                <p class="text-sm text-gray-600 mb-1 ">24 Reviews</p>
+                                <p class="font-bold">⭐ 5.0</p>
+                            </div>
+                            <button class="px-5 py-2 ml-2 rounded-md bg-black text-white flex-1 cursor-pointer">
+                                See profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white border-[1px] border-gray-200 rounded-lg p-6 flex flex-col">
+                        <div class="flex mb-5 gap-3 items-center">
+                            <img src="https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_profile_original/v1/attachments/profile/photo/f3601182536753811489eee6c109506d-1721926403017/442d1570-79f0-4af9-ae50-e7664ed3d951.png"
+                                alt="Ivan" class="w-16 h-16 rounded-full">
+                            <div class="ml-4">
+                                <h2 class="text-xl font-semibold mb-2">Priyank Gandhi</h2>
+                                <p class="text-gray-500 mb-2">Level 2 ◆◆</p>
+                                <p class="text-gray-500"> English </p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-center mb-3">
+                            I am an expert iOS and Android developer with around 5 years of experience in native...
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-2 mb-4">
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">IOS</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Android</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">App development</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">SWIFT</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">CRM</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Web development</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">java</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">+2</span>
+                        </div>
+                        <div class="flex items-center gap ">
+                            <div class="flex-1 border-r-1">
+                                <p class="text-sm text-gray-600 mb-1 ">24 Reviews</p>
+                                <p class="font-bold">⭐ 5.0</p>
+                            </div>
+                            <button class="px-5 py-2 ml-2 rounded-md bg-black text-white flex-1 cursor-pointer">
+                                See profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white border-[1px] border-gray-200 rounded-lg p-6 flex flex-col">
+                        <div class="flex mb-5 gap-3 items-center">
+                            <img src="https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_profile_original/v1/attachments/profile/photo/440c46cb6c4c90ae347ce102f40b9ebc-45124471731581722185/JPEG_20241114_115521_101885970587557321.jpg"
+                                alt="Ivan" class="w-16 h-16 rounded-full">
+                            <div class="ml-4">
+                                <h2 class="text-xl font-semibold mb-2">Octonove</h2>
+                                <p class="text-gray-500 mb-2">Top rated</p>
+                                <p class="text-gray-500"> English </p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-center mb-3">
+                            I am an expert iOS and Android developer with around 5 years of experience in native...
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-2 mb-4">
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">IOS</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Android</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">App development</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">SWIFT</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">CRM</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Web development</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">java</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">+2</span>
+                        </div>
+                        <div class="flex items-center gap ">
+                            <div class="flex-1 border-r-1">
+                                <p class="text-sm text-gray-600 mb-1 ">24 Reviews</p>
+                                <p class="font-bold">⭐ 5.0</p>
+                            </div>
+                            <button class="px-5 py-2 ml-2 rounded-md bg-black text-white flex-1 cursor-pointer">
+                                See profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-white border-[1px] border-gray-200 rounded-lg p-6 flex flex-col">
+                        <div class="flex mb-5 gap-3 items-center">
+                            <img src="https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_profile_original/v1/attachments/profile/photo/b9b490a01d65de0835df2f05d617bbb5-1673463907494/de886f18-4773-4645-bc35-6d3c1f6a26d8.png"
+                                alt="Ivan" class="w-16 h-16 rounded-full">
+                            <div class="ml-4">
+                                <h2 class="text-xl font-semibold mb-2">Paul</h2>
+                                <p class="text-gray-500 mb-2">Level 2 ◆◆</p>
+                                <p class="text-gray-500"> English </p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-center mb-3">
+                            Hi. I am a java developer with a master degree in cryptography and 5 years industry
+                            experience.
+                            I have knowledge about OOP,
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-2 mb-4">
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">React</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">HTML</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Spring Boot </span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">PHP</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">cryptography</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">OOPs concept</span>
+                        </div>
+                        <div class="flex items-center gap ">
+                            <div class="flex-1 border-r-1">
+                                <p class="text-sm text-gray-600 mb-1 ">24 Reviews</p>
+                                <p class="font-bold">⭐ 5.0</p>
+                            </div>
+                            <button class="px-5 py-2 ml-2 rounded-md bg-black text-white flex-1 cursor-pointer">
+                                See profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="bg-white border-[1px] border-gray-200 rounded-lg p-6 flex flex-col">
+                        <div class="flex mb-5 gap-3 items-center">
+                            <img src="https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_profile_original/v1/attachments/profile/photo/41bc0f73cde477177094df717114b547-1758661881035/7252dde5-0ccf-4668-8099-06f34d2ad00f.png"
+                                alt="Ivan" class="w-16 h-16 rounded-full">
+                            <div class="ml-4">
+                                <h2 class="text-xl font-semibold mb-2">Zabi sahi</h2>
+                                <p class="text-gray-500 mb-2">Level 2 ◆◆</p>
+                                <p class="text-gray-500"> English </p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-center mb-3">
+                            I’m Zabi Sahi, specializing in GoHighLevel development and WordPress websites that
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-2 mb-4">
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Wordpress</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Google SEO</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Indexing </span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Web programming</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">+15</span>
+                        </div>
+                        <div class="flex items-center gap">
+                            <div class="flex-1 border-r-1">
+                                <p class="text-sm text-gray-600 mb-1 ">24 Reviews</p>
+                                <p class="font-bold">⭐ 5.0</p>
+                            </div>
+                            <button class="px-5 py-2 ml-2 rounded-md bg-black text-white flex-1 cursor-pointer">
+                                See profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="bg-white border-[1px] border-gray-200 rounded-lg p-6 flex flex-col">
+                        <div class="flex mb-5 gap-3 items-center">
+                            <img src="https://fiverr-res.cloudinary.com/image/upload/f_auto,q_auto,t_profile_original/v1/attachments/profile/photo/3a30ab5293bef957f2f15f4abe3adb84-1760178385556/84503c6c-6d7c-417b-b20f-b87e23619e7a.jpg"
+                                alt="Ivan" class="w-16 h-16 rounded-full">
+                            <div class="ml-4">
+                                <h2 class="text-xl font-semibold mb-2">Ansu raj</h2>
+                                <p class="text-gray-500 mb-2">Level 2 ◆◆</p>
+                                <p class="text-gray-500"> English,hindi </p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-center mb-3">
+                            I’m Zabi Sahi, specializing in GoHighLevel development and WordPress websites that
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-2 mb-4">
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Javascript</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">React</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Node.js </span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">Tailwind css</span>
+                            <span class="px-3 py-1 text-sm bg-gray-100 rounded-full">+5</span>
+                        </div>
+                        <div class="flex items-center gap">
+                            <div class="flex-1 border-r-1">
+                                <p class="text-sm text-gray-600 mb-1 ">24 Reviews</p>
+                                <p class="font-bold">⭐ 5.0</p>
+                            </div>
+                            <button class="px-5 py-2 ml-2 rounded-md bg-black text-white flex-1 cursor-pointer">
+                                See profile
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="my-10 text-center">
+            <h1 class="md:text-2xl lg:text-4xl font-bold mt-8">3 simple steps to no-code success</h1>
+
+            <div class="flex justify-center items-center gap-3 flex-wrap my-10">
+                <!-- card no 1 -->
+                <div
+                    class="w-[100%] md:w-[46%] lg:w-[30%] px-7 py-10 rounded-lg shadow-md border-[.5px] border-gray-200">
+                    <span class="flex justify-center ">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#222325"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M16.508 1c1.743 0 3.155 1.43 3.155 3.195a.73.73 0 0 1-.724.733.73.73 0 0 1-.724-.733c0-.955-.764-1.728-1.707-1.728H5.621c-1.2 0-2.173.985-2.173 2.2v14.666c0 1.215.973 2.2 2.173 2.2h10.421c1.2 0 2.173-.985 2.173-2.2v-.489c0-.405.324-.733.724-.733s.724.328.724.733v.49c0 2.024-1.62 3.666-3.62 3.666H5.62C3.62 23 2 21.358 2 19.333V4.667C2 2.642 3.621 1 5.62 1z">
+                            </path>
+                            <path
+                                d="M10.664 16.16a.73.73 0 0 1 .65.729.73.73 0 0 1-.65.73l-.073.003H7.55a.73.73 0 0 1-.723-.733c0-.405.324-.733.724-.733h3.039zM18.939 7.91c.201 0 .382.126.453.317l.347.945.068.173a3.4 3.4 0 0 0 1.931 1.844l.945.353a.49.49 0 0 1 .069.886l-.069.031-.945.353a3.4 3.4 0 0 0-2 2.017l-.346.945a.48.48 0 0 1-.453.318.48.48 0 0 1-.453-.318l-.347-.945a3.4 3.4 0 0 0-1.829-1.949l-.17-.068-.946-.353a.49.49 0 0 1 0-.918l.946-.352.17-.068a3.4 3.4 0 0 0 1.83-1.95l.346-.944.031-.067a.48.48 0 0 1 .422-.25M10.664 11.27a.73.73 0 0 1 .65.73.73.73 0 0 1-.65.73l-.073.003H7.55A.73.73 0 0 1 6.829 12c0-.405.324-.733.724-.733h3.039zM14.243 6.382a.73.73 0 0 1 .65.73.73.73 0 0 1-.65.729l-.075.003H7.552a.73.73 0 0 1-.724-.733c0-.405.324-.733.724-.733h6.616z">
+                            </path>
+                        </svg>
+                    </span>
+                    <p class="text-xl font-semibold mb-1">Share your needs</p>
+                    <p class="text-gray-500 ">Tell us what you’re working on and where you need help.</p>
+                </div>
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 17">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="m10.531 13.037 4.219-4.219m0 0L10.531 4.6m4.219 4.218H1.25"
+                            vector-effect="non-scaling-stroke"></path>
+                    </svg></span>
+                <!-- card no 2 -->
+                <div
+                    class="w-[100%] md:w-[46%] lg:w-[30%] px-7 py-10 rounded-lg shadow-md border-[.5px] border-gray-200">
+                    <span class="flex justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#222325"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M7.75 0A1.75 1.75 0 0 0 6 1.75v1h1.5v-1a.25.25 0 0 1 .25-.25h8a.25.25 0 0 1 .25.25v1h1.5v-1A1.75 1.75 0 0 0 15.75 0zM4 5.75A1.75 1.75 0 0 1 5.75 4h12a1.75 1.75 0 0 1 1.75 1.75v2H18v-2a.25.25 0 0 0-.25-.25h-12a.25.25 0 0 0-.25.25v2H4zm8.75 12v-1.5h6.428v1.5zm0-3h4.285v-1.5h-4.284z">
+                            </path>
+                            <path fill-rule="evenodd"
+                                d="M5 14.25a2.25 2.25 0 1 1 3.405 1.931A3.75 3.75 0 0 1 11 19.75v.75H3.5v-.75a3.75 3.75 0 0 1 2.595-3.569A2.25 2.25 0 0 1 5 14.25m2.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5M9.372 19H5.127a2.251 2.251 0 0 1 4.245 0"
+                                clip-rule="evenodd"></path>
+                            <path fill-rule="evenodd"
+                                d="M0 11.75A2.75 2.75 0 0 1 2.75 9h18a2.75 2.75 0 0 1 2.748 2.75v9a2.75 2.75 0 0 1-2.75 2.75h-18a2.75 2.75 0 0 1-2.747-2.75zm2.75-1.25c-.69 0-1.25.56-1.25 1.25v9c0 .69.56 1.25 1.25 1.25h18c.69 0 1.25-.56 1.25-1.25v-9c0-.69-.56-1.25-1.25-1.25z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                    </span>
+
+                    <p class="text-xl font-semibold mb-1">Meet the right experts</p>
+                    <p class="text-gray-500 ">We'll match you with top freelancers based on your goals.</p>
+                </div>
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 17">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="m10.531 13.037 4.219-4.219m0 0L10.531 4.6m4.219 4.218H1.25"
+                            vector-effect="non-scaling-stroke"></path>
+                    </svg></span>
+                <!-- card no 3 -->
+                <div
+                    class="w-[100%] md:w-[46%] lg:w-[30%] px-7 py-10 rounded-lg shadow-md border-[.5px] border-gray-200">
+                    <span class="flex justify-center ">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M15.3334 16.666L20.0001 11.9993M15.3334 16.666L3.83439 14.0829C2.37093 13.7503 2.24899 11.7125 3.66233 11.2077L27.3259 2.75643C28.5178 2.33076 29.6686 3.48157 29.243 4.67344L20.7917 28.3371C20.2869 29.7504 18.2491 29.6285 17.9165 28.1651L15.3334 16.666Z"
+                                stroke="#222325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                        </svg>
+                    </span>
+                    <p class="text-xl font-semibold mb-1">Send your brief</p>
+                    <p class="text-gray-500 ">They’ll review it and send back tailored offers.</p>
+                </div>
+            </div>
+            <div class="my-17">
+                <a href="" class="px-3 py-2 bg-black text-white font-bold rounded-lg">Submit your brief now </a>
+            </div>
+        </div>
+
+        <!-- Quote section start -->
+        <div class="my-6 ">
+            <div class="flex justify-between items-center gap-12">
+                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="none" viewBox="0 0 16 17">
+                    <path stroke="#74767E" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="16"
+                        stroke-width="1.5" d="m10 4.818-4 4 4 4" vector-effect="non-scaling-stroke"></path>
+                </svg>
+                <h2 class="text-center text-5xl text-[#00732E]">"It was great working with Alex, he has shown an
+                    understanding
+                    in the complexity of the delivery and worked endlessly to meet my expectations."</h2>
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="none" viewBox="0 0 16 17">
+                    <path stroke="#74767E" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="16"
+                        stroke-width="1.5" d="m6 4.818 4 4-4 4" vector-effect="non-scaling-stroke"></path>
+                </svg>
+            </div>
+            <div class="flex items-center justify-center gap-3 mt-1.5">
+                <span class="font-bold border-r-1 pr-2">Ivan Vega</span><span>AI expert</span>
+            </div>
+        </div>
+
+        <div class="px-5 py-6">
+            <div
+                class="bg-linear-to-r from-[#35643A] to-[#4D8251] rounded-xl min-h-[350px] flex items-center justify-center flex-col">
+                <h2 class="text-5xl mb-6 text-white ">Expert help for every stage of your AI project.</h2>
+                <a href="" class="px-3 py-2 rounded-lg bg-white text-black"> Submit your brief now </a>
+            </div>
+        </div>
+
+        <!-- FAQs section start  -->
+
+        <div class="w-[90%] py-8 mx-auto ">
+            <h2 class="text-4xl mb-3">FAQs</h2>
+            <div class="flex justify-between py-5 border-b-[.5px] border-gray-300">
+                <p class="font-bold">I started a project using a no-code tool, but got stuck. Can Fiverr really help me
+                    finish it?</p>
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 17">
+                        <path stroke="#222325" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="16"
+                            stroke-width="1.5" d="m4 6.818 4 4 4-4" vector-effect="non-scaling-stroke"></path>
+                    </svg></span>
+            </div>
+            <div class="flex justify-between py-5 border-b-[.5px] border-gray-300">
+                <p class="font-bold">What kind of projects can I get help with?</p>
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 17">
+                        <path stroke="#222325" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="16"
+                            stroke-width="1.5" d="m4 6.818 4 4 4-4" vector-effect="non-scaling-stroke"></path>
+                    </svg></span>
+            </div>
+            <div class="flex justify-between py-5 border-b-[.5px] border-gray-300">
+                <p class="font-bold">I’m not sure how to explain what I need. Do I need a detailed technical brief?</p>
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 17">
+                        <path stroke="#222325" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="16"
+                            stroke-width="1.5" d="m4 6.818 4 4 4-4" vector-effect="non-scaling-stroke"></path>
+                    </svg></span>
+            </div>
+            <div class="flex justify-between py-5 border-b-[.5px] border-gray-300">
+                <p class="font-bold">What if I want to start a new project from scratch instead of finishing an old one?
+                </p>
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 17">
+                        <path stroke="#222325" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="16"
+                            stroke-width="1.5" d="m4 6.818 4 4 4-4" vector-effect="non-scaling-stroke"></path>
+                    </svg></span>
+            </div>
+            <div class="flex justify-between py-5 border-b-[.5px] border-gray-300">
+                <p class="font-bold">
+                    How does the process work from start to finish?</p>
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 17">
+                        <path stroke="#222325" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="16"
+                            stroke-width="1.5" d="m4 6.818 4 4 4-4" vector-effect="non-scaling-stroke"></path>
+                    </svg></span>
+            </div>
+        </div>
+        <!-- Footer section start wow  -->
+        <footer class="md:px-6 py-12 bg-white ">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap gap-8">
+
+                <!-- Column 1 -->
+                <div class="flex-1 min-w-[200px] ">
+                    <h3 class="font-semibold text-lg mb-4">Categories</h3>
+                    <ul class="text-gray-600 space-y-3 ">
+                        <li><a href="" class="hover:underline">Graphics & Design</a></li>
+                        <li><a href="" class="hover:underline">Digital Marketing</a></li>
+                        <li><a href="" class="hover:underline">Writing & Translation</a></li>
+                        <li><a href="" class="hover:underline">Video & Animation</a></li>
+                        <li><a href="" class="hover:underline">Music & Audio</a></li>
+                        <li><a href="" class="hover:underline">Programming & Tech</a></li>
+                        <li><a href="" class="hover:underline">AI Services</a></li>
+                        <li><a href="" class="hover:underline">Consulting</a></li>
+                        <li><a href="" class="hover:underline">Data</a></li>
+                        <li><a href="" class="hover:underline">Buisness</a></li>
+                        <li><a href="" class="hover:underline">Pesonal Growth & Hobbies</a></li>
+                        <li><a href="" class="hover:underline">photography</a></li>
+                        <li><a href="" class="hover:underline">Finance</a></li>
+                        <li><a href="" class="hover:underline">End-to-End Projects</a></li>
+                        <li><a href="" class="hover:underline"> Services caralog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="flex-1 min-w-[200px] ">
+                    <h3 class="font-semibold text-lg mb-4">For Clients</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:underline">How Fiverr Works</a></li>
+                        <li><a href="#" class="hover:underline">Customer Success Stories</a></li>
+                        <li><a href="#" class="hover:underline">Trust & Safety</a></li>
+                        <li><a href="#" class="hover:underline">Quality Guide</a></li>
+                        <li><a href="#" class="hover:underline">Fiverr Guides</a></li>
+                        <li><a href="#" class="hover:underline">Fiverr Answers</a></li>
+                        <li><a href="#" class="hover:underline">Skill Hub</a></li>
+                    </ul>
+
+                </div>
+
+                <!-- Column 3 -->
+                <div class="flex-1 min-w-[200px]">
+                    <h3 class="font-semibold text-lg mb-4">For Freelancers</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:underline hover:text-gray-800 transition">Become a Fiverr
+                                Freelancer</a></li>
+                        <li><a href="#" class="hover:underline hover:text-gray-800 transition">Become an Agency</a></li>
+                        <li><a href="#" class="hover:underline hover:text-gray-800 transition">Freelancer Equity
+                                Program</a>
+                        </li>
+                        <li><a href="#" class="hover:underline hover:text-gray-800 transition">Community Hub</a></li>
+                        <li><a href="#" class="hover:underline hover:text-gray-800 transition">Forum</a></li>
+                        <li><a href="#" class="hover:underline hover:text-gray-800 transition">Events</a></li>
+                    </ul>
+                </div>
+
+
+                <!-- Column 4 -->
+                <div class="flex-1 min-w-[200px]">
+                    <h3 class="font-semibold text-lg mb-4">Business Solutions</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:underline">Fiverr Pro</a></li>
+                        <li><a href="#" class="hover:underline">Project Management Service</a></li>
+                        <li><a href="#" class="hover:underline">Expert Sourcing Service</a></li>
+                        <li><a href="#" class="hover:underline">ClearVoice - Content Marketing</a></li>
+                        <li><a href="#" class="hover:underline">AutoDS - Dropshipping Tool</a></li>
+                        <li><a href="#" class="hover:underline">AI Store Builder</a></li>
+                        <li><a href="#" class="hover:underline">Fiverr Logo Maker</a></li>
+                        <li><a href="#" class="hover:underline">Contact sales</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Column 5 -->
+            <div class="w-full mt-7">
+                <h3 class="font-semibold text-lg mb-4 capitalize ">company</h3>
+                <ul class="space-y-2 text-gray-600">
+                    <li><a href="#" class="hover:underline capitalize">About Fiverr</a></li>
+                    <li><a href="#" class="hover:underline capitalize">Help & support</a></li>
+                    <li><a href="#" class="hover:underline capitalize">social impact</a></li>
+                    <li><a href="#" class="hover:underline capitalize">careers</a></li>
+                    <li><a href="#" class="hover:underline capitalize">terms of services</a></li>
+                    <li><a href="#" class="hover:underline capitalize">privacy policy</a></li>
+                    <li><a href="#" class="hover:underline capitalize">partnership</a></li>
+                    <li><a href="#" class="hover:underline capitalize">creator network</a></li>
+                    <li><a href="#" class="hover:underline capitalize">affliates</a></li>
+                    <li><a href="#" class="hover:underline capitalize">invite a friend</a></li>
+                    <li><a href="#" class="hover:underline capitalize">press & news</a></li>
+                    <li><a href="#" class="hover:underline capitalize">investor relations</a></li>
+                </ul>
+            </div>
+        </footer>
+</body>
+
+</html>
